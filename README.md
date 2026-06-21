@@ -2,6 +2,12 @@
 
 Script en Python que genera un calendario anual con identificación de días hábiles para Chile, incluyendo feriados oficiales y contadores acumulativos por año, mes y semana.
 
+## Estructura del proyecto
+
+- `generar_calendario.py` - Función principal para generar el calendario
+- `feriados.py` - Módulo con funciones para cálculo de feriados y Semana Santa
+- `utils.py` - Módulo con funciones utilitarias
+
 ## Requisitos
 
 - Python 3.7+
@@ -15,28 +21,29 @@ pip install pandas
 
 ```python
 from generar_calendario import crear_calendario
+from datetime import date
+
+# Generar calendario 2026 y devolver DataFrame
+df = crear_calendario(2026)
 
 # Generar calendario 2026 y exportar a CSV
-crear_calendario(2026)
-
-# Generar calendario 2027 y devolver DataFrame (sin CSV)
-df = crear_calendario(2027, csv=False)
+crear_calendario(2026, csv=True)
 
 # Con feriados adicionales
-crear_calendario(2026, feriados_adicionales={date(2026, 2, 16): "Feriado regional"})
+df = crear_calendario(2026, feriados_adicionales={date(2026, 2, 16): "Feriado regional"})
 
 # Con nombre de archivo personalizado
-crear_calendario(2026, output_file="mi_calendario_2026.csv")
+crear_calendario(2026, csv=True, output_file="mi_calendario_2026.csv")
 ```
 
 ## Parámetros
 
 | Parámetro | Tipo | Default | Descripción |
 |-----------|------|---------|-------------|
-| `yr` | `int` | — | Año (ej. 2026) |
-| `csv` | `bool` | `True` | Si `True` exporta a CSV, si `False` retorna DataFrame |
-| `output_file` | `str` | `None` | Nombre del archivo CSV de salida. Por defecto `calendario_{yr}.csv` |
-| `feriados_adicionales` | `dict` | `{}` | Feriados extra `{date: "descripción"}` |
+| `anio` | `int` | — | Año (ej. 2026) |
+| `csv` | `bool` | `False` | Si `True` exporta a CSV, si `False` retorna DataFrame |
+| `output_file` | `str` | `None` | Nombre del archivo CSV de salida. Por defecto `calendario_{anio}.csv` |
+| `feriados_adicionales` | `dict` | `None` | Feriados extra `{date: "descripción"}` |
 
 ## Columnas del archivo generado
 
@@ -47,8 +54,6 @@ crear_calendario(2026, output_file="mi_calendario_2026.csv")
 | `mes` | int | Mes (1-12) |
 | `dia` | int | Día del mes (1-31) |
 | `dia_semana` | int | Día de la semana (0=Lunes, 6=Domingo) |
-| `nombre_dia` | str | Nombre del día en inglés |
-| `nombre_mes` | str | Nombre del mes en inglés |
 | `numero_semana` | int | Número de semana ISO |
 | `dia_anio` | int | Día del año (1-366) |
 | `AAAA` | int | Año en 4 dígitos |
@@ -84,12 +89,12 @@ Los feriados siguen la regla de traslado chilena:
 | Fecha | Feriado |
 |-------|---------|
 | 1 de enero | Año Nuevo |
-| Viernes Santo | Variable (abril) |
-| Sábado Santo | Variable (abril) |
+| Viernes Santo | Variable (calculado automáticamente) |
+| Sábado Santo | Variable (calculado automáticamente) |
 | 1 de mayo | Día del Trabajo |
 | 21 de mayo | Día de las Glorias Navales |
 | 29 de junio | San Pedro y San Pablo |
-| 15 de agosto (trasladado) | Asunción de la Virgen |
+| 15 de agosto | Asunción de la Virgen |
 | 18 de septiembre | Independencia Nacional |
 | 19 de septiembre | Día de las Glorias del Ejército |
 | 12 de octubre | Encuentro de Dos Mundos |
@@ -98,7 +103,7 @@ Los feriados siguen la regla de traslado chilena:
 | 8 de diciembre | Inmaculada Concepción |
 | 25 de diciembre | Navidad |
 
-**Nota:** Para Viernes Santo y Sábado Santo, las fechas varían cada año según la Semana Santa. El script usa valores fijos que deben actualizarse según el año.
+**Nota:** Viernes Santo y Sábado Santo se calculan automáticamente usando el algoritmo de Gauss para determinar la fecha de Semana Santa cada año.
 
 ## Contadores acumulativos
 
