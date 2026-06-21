@@ -1,9 +1,7 @@
 # Created by venv; see https://docs.python.org/3/library/venv.html
 
-# Jupyter Notebooks
-*.ipynb
-.ipynb_checkpoints/
-*.ipynb_checkpoints
 
-# IDE
+
+testing.ipynb
+
 Calendario-Chile.code-workspace
